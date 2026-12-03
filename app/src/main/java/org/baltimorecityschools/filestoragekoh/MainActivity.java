@@ -15,6 +15,14 @@ public class MainActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
+
+        try {
+            createFile();
+            readFile();
+        } catch (IOException e) {
+            Log.d("EEEEEEEEEEEEE", "IOException caught: " + e.toString());
+        }
+
     }
 
     protected void createFile() throws IOException {
@@ -24,7 +32,7 @@ public class MainActivity extends AppCompatActivity {
         // Define the text to save
         String contentsOfFile = "This is a test of file storage.";
 
-        // Get the bytes of the string and tell our f-o-s to write into the file
+        // get the bytes of the string and tell our f-o-s to write into the file
         fOut.write(contentsOfFile.getBytes());
 
         // end your connection
